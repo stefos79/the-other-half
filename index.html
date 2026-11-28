@@ -441,6 +441,7 @@ a{color:var(--fg)}
 @container (max-height:700px){.lt-img{width:62px}.latest b{font-size:18px}.latest em{display:none}.latest{padding:6px 14px 6px 6px;gap:12px}.lt-go{padding:6px 12px;font-size:10px}}
 @container (max-height:600px){.lt-img{width:52px}.latest b{font-size:16px}.latest small{font-size:9px;letter-spacing:.2em}}
 @container (max-height:680px) and (min-width:821px){.cover h1{font-size:clamp(40px,min(10vw,13cqh),170px)}.cover .concept{font-size:13px;line-height:1.5}.cover .rule{margin:10px 0 8px}}
+.cover .mid{flex:1;display:flex;flex-direction:column;min-height:0}.cover .mid h1{margin-top:auto}.cover .mid .concept{margin-top:auto !important;margin-bottom:auto}
 </style>
 </head>
 <body>
@@ -484,7 +485,7 @@ a{color:var(--fg)}
       <p class="label">A photographic exhibition by</p>
       <p class="name serif">Stefanos Papadakis</p>
     </div>
-    <div>
+    <div class="mid">
       <h1 class="serif">The Other <br>Half</h1>
       <div class="rule"></div>
       <p class="sub serif">The image shows only half. <br>The rest is heard.</p>
