@@ -27,6 +27,22 @@ a{color:var(--fg)}
 .cover{position:relative;height:calc(100svh - var(--ph,0px));overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
 .cover figure{margin:0;position:absolute;inset:0 0 0 38%}
 .cover figure img{width:100%;height:100%;object-fit:contain;object-position:100% 50%}
+.cover figure.carousel img.cs{position:absolute;inset:0 0 0 auto;width:auto;max-width:100%;height:100%;object-fit:contain;object-position:100% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 24%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 30%),linear-gradient(0deg,transparent 0,#000 24%);mask-composite:intersect;transform-origin:70% 50%;opacity:0;transition:opacity 1.6s ease;transform:scale(1);will-change:opacity,transform}
+.cover figure.carousel img.cs.on{opacity:1;animation:csZoom 7s ease-out forwards}
+@keyframes csZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
+.cs-cap::before{content:"";position:absolute;inset:-70px -90px -70px -160px;background:radial-gradient(ellipse at 65% 55%,rgba(0,0,0,.72),rgba(0,0,0,0) 70%);z-index:-1;pointer-events:none}
+.cs-cap{text-shadow:0 1px 14px rgba(0,0,0,.8);position:absolute;z-index:3;right:clamp(84px,7vw,120px);bottom:clamp(28px,6vh,72px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
+.cs-link{display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--fg);text-decoration:none}
+.cs-link small{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
+.cs-link b{font-size:clamp(22px,2vw,30px);font-weight:400;transition:opacity .5s}
+.cs-link em{font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.cs-link:hover b,.cs-link:focus-visible b{color:var(--red)}
+.cs-dots{display:flex;gap:8px}
+.cs-dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cs-dots button::before{content:"";width:18px;height:2px;background:rgba(255,255,255,.3);transition:background .4s,width .4s}
+.cs-dots button[aria-current="true"]::before{background:var(--red);width:28px}
+@media (max-width:820px){.cover figure.carousel img.cs{inset:0;width:100%;max-width:none;object-position:85% 30%;-webkit-mask-image:none;mask-image:none}.cover figure.carousel img.cs.on{opacity:.55}.cs-cap{top:calc(76px + env(safe-area-inset-top));bottom:auto;right:18px;gap:6px}.cs-link b{font-size:19px}.cs-link small{font-size:9px}.cs-link em{font-size:9.5px}}
+@media (prefers-reduced-motion:reduce){.cover figure.carousel img.cs.on{animation:none}.cover figure.carousel img.cs{transition:none}}
 .cover figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(0,0,0,0) 35%)}
 .cover .inner{position:relative;z-index:2;padding:clamp(28px,6vw,96px);display:flex;flex-direction:column;justify-content:space-between;grid-column:1/-1}
 .cover h1{font-size:clamp(56px,10vw,170px);line-height:.92;margin:0;letter-spacing:-.02em}
@@ -479,7 +495,8 @@ a{color:var(--fg)}
 </nav>
 
 <header class="cover snap" id="top">
-  <figure><img src="img/woman-half.jpg" alt=""></figure>
+  <figure class="carousel" data-recent="what-he-keeps,by-the-river,the-builder,two-weathers,in-time" aria-label="Latest additions"><img class="cs on" src="img/what-he-keeps.jpg" alt=""></figure>
+  <div class="cs-cap" aria-live="polite"><a class="cs-link" href="#what-he-keeps"><small>Latest · <span class="cs-i">1</span>/5</small><b class="serif cs-t">What He Keeps</b><em class="cs-n">No 80</em></a><span class="cs-dots"></span></div>
   <div class="inner">
     <div class="creator">
       <p class="label">A photographic exhibition by</p>
@@ -509,12 +526,12 @@ a{color:var(--fg)}
       <li><a href="#inner-landscapes" class=""><b class="serif">IV</b><span>Inner Landscapes</span><i>8</i></a></li>
       <li><a href="#stage" class=""><b class="serif">V</b><span>Stage</span><i>3</i></a></li>
       <li><a href="#the-way" class=""><b class="serif">VI</b><span>The Empty Hand</span><i>6</i></a></li>
-      <li><a href="#stone" class=""><b class="serif">VII</b><span>Memory of Stone</span><i>5</i></a></li>
+      <li><a href="#stone" class=""><b class="serif">VII</b><span>Memory of Stone</span><i>6</i></a></li>
       <li><a href="#sacred-stone" class=""><b class="serif">VIII</b><span>Sacred Stone</span><i>7</i></a></li>
       <li><a href="#strangers" class=""><b class="serif">IX</b><span>City of Strangers</span><i>15</i></a></li>
       <li><a href="#danube" class=""><b class="serif">X</b><span>Danube</span><i>4</i></a></li>
       <li><a href="#storm" class=""><b class="serif">XI</b><span>The Storm</span><i>7</i></a></li>
-      <li><a href="#red-thread" class="red"><b class="serif">XII</b><span>The Red Thread</span><i>17</i></a></li>
+      <li><a href="#red-thread" class="red"><b class="serif">XII</b><span>The Red Thread</span><i>18</i></a></li>
       <li><a href="#red-summer" class="red"><b class="serif">XIII</b><span>Red Summer</span><i>9</i></a></li>
       <li><a href="#full-colour" class="gold"><b class="serif">XIV</b><span>Full Colour</span><i>18</i></a></li>
       <li><a href="#golden-hour" class="gold"><b class="serif">XV</b><span>Golden Hour</span><i>11</i></a></li>
@@ -2069,6 +2086,44 @@ window.TOH_FIREBASE = {
   T.ref=/Instagram/.test(ua)||r.indexOf('instagram.')>-1?'instagram':/FBAN|FBAV/.test(ua)||r.indexOf('facebook.')>-1?'facebook':r.indexOf('google.')>-1?'google':!r||r.indexOf(location.host)>-1?'direct':'other';
   T.lang=(navigator.language||'').slice(0,8);
   try{ T.tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'').slice(0,40) }catch(e){ T.tz='' }
+})();
+</script>
+<script>
+(function(){
+  var fig=document.querySelector('.cover figure.carousel'); if(!fig) return;
+  var ids=(fig.getAttribute('data-recent')||'').split(',').filter(Boolean);
+  var slides=[];
+  ids.forEach(function(id){
+    var sec=document.getElementById(id); if(!sec) return;
+    var im=sec.querySelector('figure img'), v=sec.querySelector('figure video');
+    var src=im?im.getAttribute('src'):(v?v.getAttribute('poster'):null); if(!src) return;
+    var pos=im&&im.style.objectPosition?im.style.objectPosition:'';
+    var no=sec.querySelector('.meta .no'); var t=sec.querySelector('.work');
+    slides.push({id:id,src:src,pos:pos,title:t?t.textContent:'',no:no?no.firstChild.textContent.trim():''});
+  });
+  if(!slides.length) return;
+  var first=fig.querySelector('img.cs'); var imgs=[];
+  slides.forEach(function(s,k){
+    var el=k===0&&first?first:document.createElement('img');
+    el.className='cs'+(k===0?' on':''); el.alt=''; el.decoding='async';
+    if(k>0){el.loading='lazy';fig.appendChild(el)}
+    el.src=s.src; imgs.push(el);
+  });
+  var cap=document.querySelector('.cs-cap'), link=cap.querySelector('.cs-link'),
+      ti=cap.querySelector('.cs-t'), ni=cap.querySelector('.cs-n'), ii=cap.querySelector('.cs-i'), dots=cap.querySelector('.cs-dots');
+  cap.querySelector('small').lastChild.textContent='/'+slides.length;
+  var cur=0, timer=null, reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+  var btns=slides.map(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+s.title);
+    b.addEventListener('click',function(){go(k);restart()}); dots.appendChild(b); return b});
+  function go(k){
+    imgs[cur].classList.remove('on'); cur=(k+slides.length)%slides.length;
+    var el=imgs[cur]; el.loading='eager'; void el.offsetWidth; el.classList.add('on');
+    var s=slides[cur]; link.href='#'+s.id; ti.textContent=s.title; ni.textContent=s.no; ii.textContent=cur+1;
+    link.setAttribute('aria-label','Latest: '+s.title+', see it');
+    btns.forEach(function(b,j){b.setAttribute('aria-current',j===cur?'true':'false')});
+  }
+  function restart(){ if(timer) clearInterval(timer); if(!reduce&&slides.length>1) timer=setInterval(function(){ if(!document.hidden) go(cur+1) },5500) }
+  go(0); restart();
 })();
 </script>
 <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
