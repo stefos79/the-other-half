@@ -32,7 +32,8 @@ a{color:var(--fg)}
 @keyframes csZoom{from{transform:scale(1)}to{transform:scale(1.045)}}
 .cs-cap::before{content:"";position:absolute;inset:-70px -90px -70px -160px;background:radial-gradient(ellipse at 65% 55%,rgba(0,0,0,.72),rgba(0,0,0,0) 70%);z-index:-1;pointer-events:none}
 .cs-cap{text-shadow:0 1px 14px rgba(0,0,0,.8);position:absolute;z-index:3;right:clamp(84px,7vw,120px);bottom:clamp(28px,6vh,72px);display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right}
-.cs-link{display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--fg);text-decoration:none}
+.cs-link.off{opacity:0;pointer-events:none}
+.cs-link{transition:opacity .6s;display:flex;flex-direction:column;align-items:flex-end;gap:4px;color:var(--fg);text-decoration:none}
 .cs-link small{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
 .cs-link b{font-size:clamp(22px,2vw,30px);font-weight:400;transition:opacity .5s}
 .cs-link em{font-style:normal;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
@@ -495,7 +496,7 @@ a{color:var(--fg)}
 </nav>
 
 <header class="cover snap" id="top">
-  <figure class="carousel" data-recent="what-he-keeps,by-the-river,the-builder,two-weathers,in-time" aria-label="Latest additions"><img class="cs on" src="img/what-he-keeps.jpg" alt=""></figure>
+  <figure class="carousel" data-recent="what-he-keeps,by-the-river,the-builder,two-weathers,in-time" aria-label="Latest additions"><img class="cs on" src="img/woman-half.jpg" alt=""></figure>
   <div class="cs-cap" aria-live="polite"><a class="cs-link" href="#what-he-keeps"><small>Latest · <span class="cs-i">1</span>/5</small><b class="serif cs-t">What He Keeps</b><em class="cs-n">No 80</em></a><span class="cs-dots"></span></div>
   <div class="inner">
     <div class="creator">
@@ -2102,6 +2103,8 @@ window.TOH_FIREBASE = {
     slides.push({id:id,src:src,pos:pos,title:t?t.textContent:'',no:no?no.firstChild.textContent.trim():''});
   });
   if(!slides.length) return;
+  var nLatest=slides.length;
+  slides.unshift({id:null,src:fig.querySelector('img.cs').getAttribute('src'),title:'',no:''});
   var first=fig.querySelector('img.cs'); var imgs=[];
   slides.forEach(function(s,k){
     var el=k===0&&first?first:document.createElement('img');
@@ -2111,15 +2114,15 @@ window.TOH_FIREBASE = {
   });
   var cap=document.querySelector('.cs-cap'), link=cap.querySelector('.cs-link'),
       ti=cap.querySelector('.cs-t'), ni=cap.querySelector('.cs-n'), ii=cap.querySelector('.cs-i'), dots=cap.querySelector('.cs-dots');
-  cap.querySelector('small').lastChild.textContent='/'+slides.length;
+  cap.querySelector('small').lastChild.textContent='/'+nLatest;
   var cur=0, timer=null, reduce=false; try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
-  var btns=slides.map(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+s.title);
+  var btns=slides.map(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',s.id?'Show '+s.title:'Show cover image');
     b.addEventListener('click',function(){go(k);restart()}); dots.appendChild(b); return b});
   function go(k){
     imgs[cur].classList.remove('on'); cur=(k+slides.length)%slides.length;
     var el=imgs[cur]; el.loading='eager'; void el.offsetWidth; el.classList.add('on');
-    var s=slides[cur]; link.href='#'+s.id; ti.textContent=s.title; ni.textContent=s.no; ii.textContent=cur+1;
-    link.setAttribute('aria-label','Latest: '+s.title+', see it');
+    var s=slides[cur]; link.classList.toggle('off',!s.id);
+    if(s.id){link.href='#'+s.id; ti.textContent=s.title; ni.textContent=s.no; ii.textContent=cur; link.setAttribute('aria-label','Latest: '+s.title+', see it')}
     btns.forEach(function(b,j){b.setAttribute('aria-current',j===cur?'true':'false')});
   }
   function restart(){ if(timer) clearInterval(timer); if(!reduce&&slides.length>1) timer=setInterval(function(){ if(!document.hidden) go(cur+1) },5500) }
