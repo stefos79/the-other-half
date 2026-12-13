@@ -43,6 +43,21 @@ a{color:var(--fg)}
 .cs-dots button::before{content:"";width:18px;height:2px;background:rgba(255,255,255,.3);transition:background .4s,width .4s}
 .cs-dots button[aria-current="true"]::before{background:var(--red);width:28px}
 @media (max-width:820px){.cover figure.carousel img.cs{inset:0;width:100%;max-width:none;object-position:85% 30%;-webkit-mask-image:none;mask-image:none}.cover figure.carousel img.cs.on{opacity:.55}.cs-cap{position:static;align-items:flex-start;text-align:left;gap:8px;margin:4px 0 14px}.cs-cap::before{display:none}.cs-link{flex-direction:row;align-items:baseline;gap:10px}.cs-link b{font-size:18px}.cs-link small{font-size:9px}.cs-link em{display:none}.cs-dots{gap:4px;margin-left:-4px}.cs-dots button{width:20px;height:16px}.cs-dots button::before{width:14px}.cs-dots button[aria-current="true"]::before{width:20px}}
+@media (max-width:820px){
+  html body .cover figure.carousel img.cs.on{opacity:.62}
+  html body .cover figure.carousel::after{background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 16%,rgba(0,0,0,.5) 30%,rgba(0,0,0,.62) 48%,rgba(0,0,0,.8) 66%,var(--bg) 88%)}
+  html body .cover .inner{text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.85),0 0 32px rgba(0,0,0,.6)}
+  html body .cover .creator .label{color:#d8d2c8}
+  html body .cover .name,html body .cover h1{color:#fff}
+  html body .cover .sub{color:#e6e0d6}
+  html body .cover .concept{color:#f2eee8;opacity:1}
+  html body .cover .updated{color:#ff5a4e}
+  html body .cover .begin{color:#e6e0d6}
+  html body .cs-link small{color:#ff5a4e}
+  html body .cs-link b{color:#fff}
+  html body .cs-dots button:not([aria-current="true"])::before{background:rgba(255,255,255,.55)}
+  html body .latest{background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+}
 @media (prefers-reduced-motion:reduce){.cover figure.carousel img.cs.on{animation:none}.cover figure.carousel img.cs{transition:none}}
 .cover figure::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(0,0,0,0) 35%)}
 .cover .inner{position:relative;z-index:2;padding:clamp(28px,6vw,96px);display:flex;flex-direction:column;justify-content:space-between;grid-column:1/-1}
